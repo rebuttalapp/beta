@@ -1,0 +1,17 @@
+{
+  "name": "rebuttal",
+  "version": "0.1.0",
+  "description": "Clip and analyze your debates",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "build": "electron-builder" },
+  "dependencies": { "@huggingface/transformers": "^3.0.0" },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" },
+  "build": {
+    "appId": "app.rebuttal",
+    "productName": "Rebuttal",
+    "files": ["main.js", "preload.js", "index.html", "renderer.js", "style.css"],
+    "asarUnpack": ["node_modules/onnxruntime-node/**", "node_modules/sharp/**"],
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg" }
+  }
+}

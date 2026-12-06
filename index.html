@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; media-src blob:">
+<title>Rebuttal</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>Rebuttal</h1>
+<p class="sub">Records your mic and your desktop audio while you debate on Discord or Roblox. Clip the big moments, then get fallacies and coaching.</p>
+
+<section class="panel"><h2>Setup</h2>
+<div class="row"><input type="password" id="key" placeholder="Anthropic API key (used only for analysis)" aria-label="Anthropic API key"><button class="alt" id="savekey">Save key</button></div>
+<p class="note" id="keynote"></p></section>
+
+<section class="panel"><h2>Session</h2>
+<div class="row"><button id="start">Start session</button><button class="alt" id="stop" disabled>End session</button>
+<span class="live" id="live"><span class="dot"></span><span id="status">Not recording</span></span></div>
+<p class="err" id="err" role="alert"></p>
+<div class="row" style="margin-top:12px"><label>Clip the last <select id="win"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></label>
+<button id="clip" disabled>Clip it (Alt+C)</button></div>
+<div class="feed" id="feed" aria-live="polite"><p class="empty">Live transcript appears here. Your mic is labeled You, desktop audio is Them.</p></div></section>
+<div id="clips"></div>
+</main><script src="renderer.js"></script></body></html>
